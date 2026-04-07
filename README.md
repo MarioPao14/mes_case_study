@@ -1,36 +1,97 @@
-# Manufacturing Execution System (MES) Architecture Case Study
+<h1 align="center">The Smart Manufacturing Hub & Virtual MES</h1>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/NestJS-v11.0-E0234E?logo=nestjs&logoColor=white" alt="NestJS" />
+  <img src="https://img.shields.io/badge/React-v18.2-61DAFB?logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/TypeScript-v5.7-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Prisma-v7.0-2D3748?logo=prisma&logoColor=white" alt="Prisma" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v3.4-38B2AC?logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
+</p>
+
+<p align="center">Stop chasing production tasks; let the Virtual Manager run the shop floor.</p>
+
+<br/>
 
 > **Note**: This repository contains an architectural case study and system design overview for an internal Manufacturing Execution System (MES) designed, built, and deployed in a production environment. Proprietary business logic and source code have been excluded.
 
-## 🏭 Project Overview
-The system is a high-performance **Manufacturing Execution System (MES)** developed to orchestrate production workflows, balance operator workloads, and provide real-time visibility into manufacturing processes. Designed to handle tens of thousands of active records, the platform serves as the central hub for operations management, operator day-to-day task execution, and project timeline tracking.
+<hr />
 
-## ✨ System Capabilities
-* **Production Workflow Management**: End-to-end tracking of items as they traverse different manufacturing stages.
-* **Algorithmic Auto-Assignment**: A smart workload-balancing engine that provisions tasks to operators based on active queues and skill availability.
-* **Real-time 'Flightboard'**: Live dashboard displaying overall production floor status without manual refresh intervals.
-* **Logistics-style Timeline Tracking**: Transparent tracking of project maturation from inception through manufacturing to dispatch.
-* **Operational Analytics**: Productivity tracking, throughput metrics, and operator performance statistics.
+## Project Overview
 
-## 🛠 Tech Stack
-* **Backend**: NestJS (Node.js/TypeScript)
-* **Frontend**: React.js with modular component architecture
-* **Database**: PostgreSQL (Relational Data Modeling)
-* **Cache & Pub/Sub**: Redis
-* **Deployment**: Render Cloud Platform
-* **Testing**: Jest (Unit & Integration)
-* **CI/CD**: GitHub Actions enforcing Semantic Versioning (SemVer)
+The system is a high-performance **Manufacturing Execution System (MES)** developed to:
 
-## 🏗 Architecture Summary
-The application is built on a loosely coupled, highly cohesive modular architecture using NestJS for the backend. It leverages **PostgreSQL** as the primary source of truth, enforcing rigid data integrity. To accommodate scale and concurrent state mutations, **Redis** is layered in for high-velocity caching and as a broker for event-driven updates, removing the need for aggressive HTTP polling from the frontend clients. For highly detailed system components, see [docs/architecture.md](docs/architecture.md).
+- **Orchestrate** production workflows.
+- **Balance** operator workloads.
+- **Provide** real-time visibility into manufacturing processes.
 
-## 🚀 Engineering Challenges Solved
-1. **Removing Polling Bottlenecks**: Initially, clients polled for status updates which overwhelmed the Node.js event loop due to the high volume of operators. Re-architected the transport layer to push state changes directly to connected clients via Event-Driven Server-Sent Events (SSE) / WebSockets backed by Redis Pub/Sub.
-2. **Database Load Mitigation**: Implemented targeted Redis caching for heavy reads (e.g., the Flightboard aggregates and analytics routines) to drastically reduce PostgreSQL I/O.
-3. **Concurrency Control**: Implemented robust transactional boundaries and atomic operations within the assignment engine to prevent race conditions when multiple operators attempt to claim or complete tasks simultaneously.
-4. **Maintainable Domain Separation**: Using NestJS to enforce strict boundaries between independent domains (e.g., Auth, Telemetry, Scheduler, Assignments) allowed the application to grow without turning into a monolithic "Big Ball of Mud".
+Designed to handle tens of thousands of active records, the platform serves as the central hub for operations management, operator day-to-day task execution, and project timeline tracking.
 
-## 📊 Impact and Results
-* Successfully deployed and adopted organization-wide for daily operations.
-* Achieved **zero perceived latency** for task transitions through the implementation of reactive UI components and event-based backend synchronization.
-* Enabled reliable throughput analytics that previously required manual consolidation.
+<hr />
+
+## System Capabilities
+
+- **Production Workflow Management**
+  End-to-end tracking of items as they traverse different manufacturing stages.
+
+- **Algorithmic Auto-Assignment**
+  A smart workload-balancing engine that provisions tasks to operators based on active queues and skill availability.
+
+- **Real-time 'Flightboard'**
+  Live dashboard displaying overall production floor status without manual refresh intervals.
+
+- **Logistics-style Timeline Tracking**
+  Transparent tracking of project maturation from inception through manufacturing to dispatch.
+
+- **Operational Analytics**
+  Productivity tracking, throughput metrics, and operator performance statistics.
+
+<hr />
+
+## Tech Stack
+
+| Domain                | Technology     | Notes                                  |
+| :-------------------- | :------------- | :------------------------------------- |
+| **Backend**           | NestJS         | Node.js / TypeScript                   |
+| **Frontend**          | React.js       | Modular component architecture         |
+| **Database**          | PostgreSQL     | Relational Data Modeling               |
+| **Cache & Event Bus** | Redis          | Fast cache & Pub/Sub engine            |
+| **Deployment**        | Render         | Cloud Platform                         |
+| **Testing**           | Jest           | Unit & Integration tests               |
+| **CI/CD**             | GitHub Actions | Enforcing Semantic Versioning (SemVer) |
+
+<hr />
+
+## Architecture Summary
+
+The application is built on a loosely coupled, highly cohesive modular architecture:
+
+- **Core Foundation:** Uses **NestJS** for the backend to enforce strict boundaries between independent modules.
+- **Primary Source of Truth:** Leverages **PostgreSQL**, enforcing rigid data integrity.
+- **High-Velocity State Management:** To accommodate scale and concurrent state mutations, **Redis** is layered in for caching and as a broker for event-driven updates. This removes the need for aggressive HTTP polling from frontend clients.
+
+👉 _For highly detailed system components, see [docs/architecture.md](docs/architecture.md)._
+
+<hr />
+
+## Engineering Challenges Solved
+
+1. **Removing Polling Bottlenecks**
+   - _Challenge:_ Clients polled for status updates, overwhelming the Node.js event loop due to the high volume of operators.
+   - _Solution:_ Re-architected the transport layer to push state changes directly to connected clients via Event-Driven Server-Sent Events (SSE) / WebSockets backed by Redis Pub/Sub.
+
+2. **Database Load Mitigation**
+   - _Solution:_ Implemented targeted Redis caching for heavy reads (e.g., the Flightboard aggregates and analytics routines) to drastically reduce PostgreSQL I/O operations.
+
+3. **Concurrency Control**
+   - _Solution:_ Implemented robust transactional boundaries and atomic operations within the assignment engine to prevent race conditions when multiple operators attempt to claim or complete tasks simultaneously.
+
+4. **Maintainable Domain Separation**
+   - _Solution:_ Using NestJS to enforce strict boundaries between independent domains (e.g., Auth, Telemetry, Scheduler, Assignments) allowed the application to grow without turning into a monolithic "Big Ball of Mud".
+
+<hr />
+
+## Impact and Results
+
+- **Successfully deployed** and adopted organization-wide for daily operations.
+- Achieved **zero perceived latency** for task transitions through the implementation of reactive UI components and event-based backend synchronization.
+- Enabled **reliable throughput analytics** that previously required manual consolidation.
