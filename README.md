@@ -1,1 +1,0 @@
-# mes_case_study
