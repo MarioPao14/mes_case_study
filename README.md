@@ -40,7 +40,7 @@ The system is a high-performance **Manufacturing Execution System (MES)** develo
 - **Balance** operator workloads.
 - **Provide** real-time visibility into manufacturing processes.
 
-Designed to handle tens of thousands of active records, the platform serves as the central hub for operations management, operator day-to-day task execution, and project timeline tracking.
+Built to handle thousands of projects with a high, constant flow of work through the plant, the platform serves as the central hub for operations management, operator day-to-day task execution, and project timeline tracking.
 
 <hr />
 

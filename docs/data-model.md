@@ -1,6 +1,6 @@
 # Relational Data Model
 
-The data model for the MES is built securely within PostgreSQL. This document highlights the entity design, relationship patterns, and indexing strategies utilized to secure data integrity at millions of rows.
+The data model for the MES is built securely within PostgreSQL. This document highlights the entity design, relationship patterns, and indexing strategies used to keep data consistent while the plant runs thousands of projects with a high flow of work.
 
 ## 🧊 Core Entities
 1. **Projects/Orders**: The macro-container representing an end customer's deliverable. Has a global timeline.
