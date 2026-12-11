@@ -12,7 +12,23 @@
 
 <br/>
 
-> **Note**: This repository contains an architectural case study and system design overview for an internal Manufacturing Execution System (MES) designed, built, and deployed in a production environment. Proprietary business logic and source code have been excluded.
+> **Note**: This repository is an architectural case study and system design overview of an internal Manufacturing Execution System (MES) that I designed, built and deployed in production. Proprietary business logic and source code are not included.
+
+<p align="center">
+  <img src="docs/images/mes-mockup.jpg" alt="Illustrative mockup of the MES dashboard" width="860" />
+  <br/>
+  <sub>Illustrative mockup with fictional data. It is a design reconstruction, not a screenshot of the internal system.</sub>
+</p>
+
+## At a Glance
+
+| | |
+| :-- | :-- |
+| **Context** | Wood-products manufacturing plant, Panama |
+| **My role** | Ran day-to-day production and designed and built the MES: architecture, backend, frontend, deployment and maintenance |
+| **Period** | March 2024 – April 2026 |
+| **Stack** | NestJS, React, TypeScript, PostgreSQL, Redis |
+| **Result** | Up to 50% higher efficiency (self-reported) and no more manual tracking bottlenecks |
 
 <hr />
 
@@ -45,6 +61,18 @@ Designed to handle tens of thousands of active records, the platform serves as t
 - **Operational Analytics**
   Productivity tracking, throughput metrics, and operator performance statistics.
 
+- **Touch-friendly Operator Stations**
+  Touch-friendly screens where operators work through their assigned tasks on the shop floor.
+
+- **Tool Wear Tracking**
+  Tracks tool wear to help keep machinery running.
+
+- **Manager Overrides**
+  Manual control so the production manager can override automatic decisions when needed.
+
+- **Sales Estimates and Customer Self-service Portal**
+  A sales estimates module and a self-service portal for customers.
+
 <hr />
 
 ## Tech Stack
@@ -54,6 +82,7 @@ Designed to handle tens of thousands of active records, the platform serves as t
 | **Backend**           | NestJS         | Node.js / TypeScript                   |
 | **Frontend**          | React.js       | Modular component architecture         |
 | **Database**          | PostgreSQL     | Relational Data Modeling               |
+| **ORM**               | Prisma         | Typed data access                      |
 | **Cache & Event Bus** | Redis          | Fast cache & Pub/Sub engine            |
 | **Deployment**        | Render         | Cloud Platform                         |
 | **Testing**           | Jest           | Unit & Integration tests               |
@@ -92,6 +121,21 @@ The application is built on a loosely coupled, highly cohesive modular architect
 
 ## Impact and Results
 
+- **Up to 50% higher efficiency** on the production floor after rollout (self-reported).
 - **Successfully deployed** and adopted organization-wide for daily operations.
 - Achieved **zero perceived latency** for task transitions through the implementation of reactive UI components and event-based backend synchronization.
 - Enabled **reliable throughput analytics** that previously required manual consolidation.
+
+<hr />
+
+## Documentation
+
+- [System architecture](docs/architecture.md)
+- [Relational data model](docs/data-model.md)
+- [Workflows and domain logic](docs/workflows.md)
+
+## Author
+
+**Mario Paolantonio**, Full Stack Developer (Panama). I build operations software for industry and sales, often connected to SAP Business One.
+
+[Portfolio](https://mariopao14.github.io/) · [LinkedIn](https://www.linkedin.com/in/mario1402/) · [GitHub](https://github.com/MarioPao14)
